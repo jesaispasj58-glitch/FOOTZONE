@@ -1,3 +1,4 @@
+
 {
   "name": "KICKLIRA FOOT",
   "short_name": "KICKLIRA",
@@ -10,7 +11,7 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/logo.png",
+      "src": "/Couronne%20dor%C3%A9e%20sur%20ballon%20au%20stade%20neon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
