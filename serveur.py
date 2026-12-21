@@ -3,10 +3,12 @@ import json
 import os
 import urllib.request
 import urllib.error
-from http.server import SimpleHTTPRequestHandler, HTTPServer
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 API_KEY = os.environ.get("FOOTBALL_DATA_TOKEN", "")
+PORT = int(os.environ.get("PORT", 8000))
+
 
 class FootzoneHandler(SimpleHTTPRequestHandler):
 
@@ -57,7 +59,8 @@ class FootzoneHandler(SimpleHTTPRequestHandler):
                 "error": "Erreur API football-data.org."
             })
 
-        except Exception:
+        except Exception as error:
+            print("Erreur API :", error)
             self.send_json(500, {
                 "error": "Impossible de charger les données."
             })
@@ -66,15 +69,18 @@ class FootzoneHandler(SimpleHTTPRequestHandler):
         body = json.dumps(data).encode("utf-8")
 
         self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header(
+            "Content-Type",
+            "application/json; charset=utf-8"
+        )
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 
 
-print("FOOTZONE est en cours de démarrage...")
-print("Ouvre http://localhost:8000 dans ton navigateur.")
+print("FOOTZONE démarre...")
+print("Port utilisé :", PORT)
 
-server = HTTPServer(("localhost", 8000), FootzoneHandler)
+server = ThreadingHTTPServer(("0.0.0.0", PORT), FootzoneHandler)
 server.serve_forever()
